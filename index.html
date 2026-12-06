@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#56B4E9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
     <title>The Next Hero Could Be You - ฮีโร่คนต่อไป อาจเป็นคุณ</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,22 +44,34 @@
             font-family: 'Mali', cursive;
         }
 
-        html, body {
+        html {
+            width: 100%;
+            height: 100%;
+            background: #56B4E9;
+            overscroll-behavior: none;
+        }
+        body {
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100%;
             height: 100dvh;
             overflow: hidden;
-            background: linear-gradient(180deg, #B5E2FF 0%, #E2F4FF 50%, #FFF4F8 80%, #C7F2D6 100%);
+            background: linear-gradient(180deg, #56B4E9 0%, #90E0EF 42%, #E2F4FF 74%, #2B9348 100%);
             color: var(--text-main);
             touch-action: none;
+            overscroll-behavior: none;
         }
 
         /* ================= BRIGHT & CHEERFUL SCENIC FIRST-AID PARK BACKGROUND ================= */
         #scenic-background {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            width: calc(100vw + 8px);
+            height: calc(100lvh + 8px);
             z-index: 0;
             pointer-events: none;
             overflow: hidden;
@@ -4621,6 +4637,13 @@
         <p style="color:#666; font-size:0.9rem; margin-top:8px;">รอโหลดตัวละครและชุดฮีโร่สักครู่</p>
     </div>
     
+    <div id="phone-landscape-notice" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(31,25,56,0.92); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; color:#FFFFFF;">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FFD166" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px;"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <div style="font-size:1.1rem; font-weight:700; color:#FFD166; margin-bottom:6px;">แนะนำให้หมุนโทรศัพท์เป็นแนวตั้งนะครับ</div>
+        <div style="font-size:0.86rem; color:#E9E4F5; max-width:340px; line-height:1.45; margin-bottom:14px;">โหมดแนวตั้งถูกออกแบบให้ตัวละครใหญ่เต็มตา หยิบอุปกรณ์ง่าย และไม่มีแถบซ้อนทับกันครับ</div>
+        <button type="button" onclick="window.dismissedPhoneLandscape=true; document.getElementById('phone-landscape-notice').style.display='none';" style="padding:8px 20px; border-radius:999px; border:2px solid #FF85A1; background:#FF5C8A; color:#FFFFFF; font-family:'Mali',cursive; font-weight:700; font-size:0.86rem; cursor:pointer;">เล่นต่อในแนวนอน</button>
+    </div>
+
     <div id="ar-loading">
         <div class="spinner" style="border-top-color: #4EA8DE;"></div>
         <h2 style="color:#4EA8DE; text-align:center; padding:0 16px;">กำลังเปิดระบบ AI ตรวจจับมือ...</h2>
@@ -4635,6 +4658,9 @@
                     <polygon points="12,5.5 13.4,8.4 16.5,8.8 14.2,11 14.8,14 12,12.5 9.2,14 9.8,11 7.5,8.8 10.6,8.4" fill="#FF2A6D"/>
                     <path d="M8.5 16.2 L7 22 L12 19.5 L17 22 L15.5 16.2" fill="#FF5C8A" stroke="#D9386A" stroke-width="1.5" stroke-linejoin="round"/>
                 </svg><span id="global-stamp-pill-text" style="font-size:0.8rem; font-weight:700; color:#B45309; white-space:nowrap;">เหรียญฮีโร่ 0/5</span></button>
+        <button class="btn-quick-round" id="btn-global-fullscreen" onclick="toggleFullscreenMode()" title="เปิด/ปิดโหมดเต็มจอ" style="border-color:#7DD3FC; background:#F0F9FF;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
         <button class="btn-quick-round" id="btn-global-sound" onclick="toggleSound()" title="เปิด/ปิดเสียงเอฟเฟกต์">
             <svg id="global-sound-icon-svg" viewBox="0 0 24 24" fill="none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FF5C8A" stroke="#D9386A" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#D9386A" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M18.5 5.8a8.5 8.5 0 0 1 0 12.4" stroke="#FF85A1" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
         </button>
@@ -5087,6 +5113,9 @@
                 <span id="ar-toggle-pill-text">โหมด AR: ปิด</span>
             </button>
             <button class="btn-icon" id="btn-ar-help-hud" onclick="openARGuideModal()" title="ดูคู่มือท่าทางมือ AR ซ้ำ" style="display:none; background:#FEF3C7; border-color:#F59F00; color:#B45309; font-weight:800; font-size:1rem;">?</button>
+            <button class="btn-icon" id="btn-fullscreen-hud" onclick="toggleFullscreenMode()" title="เปิด/ปิดโหมดเต็มจอ" style="background:#F0F9FF; border-color:#7DD3FC;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
             <!-- Camera reset button moved to bottom view-controls-bar with clear Thai label 'หันหน้าตรง' -->
         </div>
 
@@ -7048,6 +7077,9 @@
                 container.insertBefore(renderer.domElement, dz);
             }
             if (renderer && renderer.domElement) {
+                if (window.innerWidth <= 768) {
+                    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.2));
+                }
                 renderer.domElement.style.width = '100%';
                 renderer.domElement.style.height = '100%';
             }
@@ -8522,6 +8554,42 @@
             onWindowResize();
             setTimeout(onWindowResize, 60);
         }
+
+        function toggleFullscreenMode() {
+            playSfx('pop');
+            const doc = document;
+            const el = doc.documentElement;
+            const fsEl = doc.fullscreenElement || doc.webkitFullscreenElement;
+            if (!fsEl) {
+                const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+                if (req) {
+                    Promise.resolve(req.call(el)).catch(() => {
+                        window.scrollTo(0, 1);
+                    });
+                } else {
+                    window.scrollTo(0, 1);
+                    updateFairySpeech('<strong>เคล็ดลับเต็มจอบน iPhone:</strong> กดปุ่มแชร์ด้านล่างแล้วเลือก <strong>"เพิ่มไปยังหน้าจอโฮม"</strong> จะเปิดเต็มจอไร้แถบเลยจ้ะ!');
+                }
+            } else {
+                const ex = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+                if (ex) Promise.resolve(ex.call(doc)).catch(() => {});
+            }
+            setTimeout(onWindowResize, 220);
+        }
+
+        function updatePhoneLandscapeHint() {
+            const notice = document.getElementById('phone-landscape-notice');
+            if (!notice) return;
+            const isTinyPhoneLandscape = (window.innerHeight <= 440 && window.innerWidth > window.innerHeight && window.innerWidth <= 940);
+            if (isTinyPhoneLandscape && !window.dismissedPhoneLandscape) {
+                notice.style.display = 'flex';
+            } else {
+                notice.style.display = 'none';
+            }
+        }
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => { updatePhoneLandscapeHint(); onWindowResize(); }, 180);
+        });
 
         function cancelARLoadingFallback() {
             window.isInitializingAR = false;
@@ -10917,6 +10985,7 @@
         }
 
         function onWindowResize() {
+            updatePhoneLandscapeHint();
             if (!camera || !renderer) return;
             if (isPreviewStudio) {
                 const box = document.getElementById('mini-preview-svg-box');
