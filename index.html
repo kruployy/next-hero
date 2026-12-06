@@ -3044,6 +3044,7 @@
         }
         body.showcase-active #tool-dock-wrapper,
         body.showcase-active #drop-zone,
+        body:not(.showcase-active) #hero-showcase-bar { display: none !important; }
         body.showcase-active #left-level-sidebar {
             display: none !important;
         }
@@ -3216,43 +3217,68 @@
 
         /* Tablet & iPad (769px - 1180px, both Portrait & Landscape) */
         @media (max-width: 1180px) and (min-width: 769px) {
-            #stage-banner-center {
-                width: clamp(260px, 44vw, 470px) !important;
-                max-width: calc(100vw - 265px) !important;
-                padding: 6px 12px !important;
+            .hud-left-nav {
+                padding: 4px 6px !important;
+                gap: 4px !important;
+                max-width: none !important;
             }
+            .hud-left-nav .btn-icon {
+                width: 31px !important;
+                height: 31px !important;
+                border-radius: 10px !important;
+            }
+            .hud-left-nav .btn-icon svg { width: 16px !important; height: 16px !important; }
+            #btn-toggle-ar-ingame {
+                height: 31px !important;
+                padding: 0 9px !important;
+                font-size: 0.72rem !important;
+            }
+            #stage-banner-center {
+                left: 55% !important;
+                width: clamp(255px, 34vw, 370px) !important;
+                max-width: 370px !important;
+                padding: 4px 10px !important;
+            }
+            .stage-title-big { font-size: clamp(0.95rem, 1.5vw, 1.18rem) !important; }
+            .stage-sub-desc { font-size: 0.72rem !important; }
             .fairy-avatar-wrap {
-                width: 66px;
-                height: 66px;
+                width: 62px;
+                height: 62px;
             }
             .fairy-bubble {
                 max-width: clamp(170px, 22vw, 235px);
-                font-size: 0.79rem;
+                font-size: 0.78rem;
                 padding: 7px 24px 7px 10px;
                 line-height: 1.32;
             }
-            /* Drop fairy speech bubble cleanly below avatar in-game so it NEVER overlaps #stage-banner-center on portrait iPads */
+            /* Drop fairy speech bubble cleanly below avatar in-game so it NEVER overlaps #stage-banner-center */
             body.in-game-mode #fairy-companion .fairy-bubble {
                 position: fixed;
-                top: calc(78px + env(safe-area-inset-top));
+                top: calc(74px + env(safe-area-inset-top));
                 right: 10px;
-                max-width: clamp(170px, 23vw, 235px);
+                max-width: clamp(170px, 22vw, 230px);
                 z-index: 2590;
             }
             body.in-game-mode.dock-is-left #fairy-companion .fairy-bubble {
                 right: 10px;
             }
-            .hud-left-nav {
-                max-width: calc(50vw - 140px);
-                overflow-x: auto;
-                scrollbar-width: none;
-            }
             #left-level-sidebar {
-                width: clamp(148px, 18.5vw, 182px) !important;
-                top: calc(112px + env(safe-area-inset-top)) !important;
-                max-height: calc(100dvh - 190px) !important;
+                width: clamp(152px, 18vw, 182px) !important;
+                top: calc(102px + env(safe-area-inset-top)) !important;
+                padding: 7px !important;
+                gap: 4px !important;
+                justify-content: flex-start !important;
+                max-height: calc(100dvh - 118px) !important;
                 overflow-y: auto;
                 scrollbar-width: none;
+            }
+            #left-level-sidebar .sidebar-level-btn {
+                padding: 5px 7px !important;
+                gap: 5px !important;
+            }
+            /* Keep original vertical step card style cleanly sized for iPad */
+            .ebook-step-card {
+                padding: 8px 7px !important;
             }
             #tool-dock-wrapper {
                 right: clamp(10px, 1.6vw, 20px);
@@ -3278,8 +3304,12 @@
                 scrollbar-width: none;
             }
 
-            /* iPad Fit-to-Viewport: Screens 1, 2, 3 without vertical scrolling */
-            #title-screen { padding: 8px 14px; }
+            /* iPad Portrait & Narrow Tablet (769px - 1024px): Row 1 = Top Nav + AR + Fairy, Row 2 = Level Banner (ZERO Overlap!) */
+            #title-screen, #welcome-screen, #setup-screen {
+                padding-top: calc(56px + env(safe-area-inset-top)) !important;
+            }
+            /* iPad Fit-to-Viewport: Screens 1, 2, 3 */
+            #title-screen { padding-left: 14px; padding-right: 14px; padding-bottom: 10px; }
             #title-screen .splash-card {
                 padding: 12px 20px !important;
                 gap: 8px !important;
@@ -3302,7 +3332,7 @@
             }
             .btn-hero-xl { padding: 10px 18px; font-size: 0.98rem; }
 
-            #welcome-screen { padding: 8px 12px; }
+            #welcome-screen { padding-left: 12px; padding-right: 12px; padding-bottom: 10px; }
             #welcome-screen .logo-box {
                 padding: 9px 13px !important;
                 gap: 6px !important;
@@ -3319,13 +3349,13 @@
             .secret-outfit-row { margin-top: 5px; gap: 6px; }
             .secret-outfit-row .outfit-btn { padding: 4px 8px !important; }
             .secret-outfit-row .outfit-btn svg { width: 26px; height: 26px; }
-            .large-preview-stage { height: clamp(175px, 27dvh, 225px) !important; }
+            .large-preview-stage { height: clamp(155px, 23dvh, 205px) !important; }
             #player-name-studio { height: 46px !important; min-height: 46px !important; padding: 7px 12px 4px 12px !important; line-height: 1.75 !important; font-size: 0.92rem !important; }
             .diff-pill { padding: 6px 10px; font-size: 0.80rem; }
             .scene-chip-btn { padding: 4px 10px; font-size: 0.74rem; }
             #welcome-screen .scene-chip-btn span { font-size: 0.74rem !important; }
 
-            #setup-screen { padding: 8px 12px; }
+            #setup-screen { padding-left: 12px; padding-right: 12px; padding-bottom: 10px; }
             #setup-screen .setup-box { padding: 10px 14px !important; gap: 8px !important; }
             #setup-screen .quick-guide-box { padding: 8px 12px !important; font-size: 0.94rem !important; gap: 6px; }
             #setup-screen .guide-tab-btn { font-size: 0.88rem !important; padding: 7px 6px !important; }
@@ -3337,6 +3367,40 @@
             .ebook-step-title { font-size: 0.92rem !important; }
             .ebook-step-exp { font-size: 0.80rem !important; padding: 5px 7px !important; }
             .start-btn-grid .btn { padding: 9px 14px; font-size: 0.92rem; }
+        }
+
+        /* iPad Portrait & Medium Tablets (769px - 1040px): drop Level Banner cleanly to Row 2 below AR Menu! */
+        @media (max-width: 1040px) and (min-width: 769px) {
+            .hud-left-nav {
+                max-width: calc(100vw - 92px) !important;
+            }
+            #stage-banner-center {
+                top: calc(54px + env(safe-area-inset-top)) !important;
+                left: 50% !important;
+                width: min(92vw, 560px) !important;
+                max-width: calc(100vw - 24px) !important;
+                padding: 5px 14px !important;
+            }
+            .hud-player-score-pill {
+                top: calc(152px + env(safe-area-inset-top)) !important;
+                left: 12px !important;
+            }
+            #left-level-sidebar {
+                top: calc(196px + env(safe-area-inset-top)) !important;
+                max-height: calc(100dvh - 260px) !important;
+            }
+            body.in-game-mode #fairy-companion .fairy-bubble {
+                top: calc(152px + env(safe-area-inset-top)) !important;
+                right: 12px !important;
+                max-width: min(36vw, 250px) !important;
+            }
+            .real-book-spread {
+                grid-template-columns: 1fr !important;
+                min-height: auto !important;
+                max-height: calc(100dvh - 235px);
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
         }
 
         /* Mobile Phones & Narrow Screens (<= 768px Portrait) */
@@ -3365,25 +3429,44 @@
                 gap: 4px;
             }
             .fairy-avatar-wrap {
-                width: 54px;
-                height: 54px;
+                width: 46px;
+                height: 46px;
             }
             .fairy-bubble {
-                max-width: min(64vw, 240px);
-                font-size: 0.76rem;
-                padding: 6px 22px 6px 9px;
+                max-width: min(74vw, 260px);
+                font-size: 0.75rem;
+                padding: 6px 22px 6px 10px;
                 border-width: 2px;
-                line-height: 1.3;
+                line-height: 1.28;
             }
-            /* Strictly non-overlapping pair below #stage-banner-center: left pill <= 41vw, right fairy bubble <= 53vw */
+            /* Strictly below slim #stage-banner-center (ends at ~114px) with ZERO overlap; leaves room on left for Challenge Timer pill! */
             body.in-game-mode #fairy-companion .fairy-bubble {
                 position: fixed;
-                top: calc(134px + env(safe-area-inset-top));
+                top: calc(118px + env(safe-area-inset-top));
                 right: 8px;
-                max-width: min(53vw, 212px);
-                font-size: 0.73rem;
-                padding: 6px 22px 6px 9px;
+                left: auto;
+                max-width: min(65vw, 250px);
+                font-size: 0.75rem;
+                padding: 6px 22px 6px 10px;
+                line-height: 1.26;
                 z-index: 2590;
+            }
+            body.challenge-mode-active .hud-player-score-pill {
+                display: inline-flex !important;
+                position: fixed !important;
+                top: calc(118px + env(safe-area-inset-top)) !important;
+                left: 8px !important;
+                padding: 3px 6px !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            body.challenge-mode-active .hud-player-score-pill > svg,
+            body.challenge-mode-active .hud-player-score-pill > span:not(#challenge-timer-pill) {
+                display: none !important;
+            }
+            body.in-game-mode.wound-zoom-active #fairy-companion .fairy-bubble {
+                display: none !important;
             }
 
             /* Screen 1: Title */
@@ -3393,10 +3476,10 @@
             }
             #title-screen .splash-card {
                 max-width: 100% !important;
-                max-height: calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-                padding: 12px 12px !important;
-                border-radius: 22px;
-                gap: 9px;
+                max-height: calc(100dvh - 52px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+                padding: 8px 10px !important;
+                border-radius: 20px;
+                gap: 6px;
             }
             .title-banner {
                 padding: 12px 10px;
@@ -3467,18 +3550,18 @@
             }
             .studio-grid-layout {
                 grid-template-columns: 1fr;
-                gap: 10px;
+                gap: 6px;
             }
             .large-preview-showcase {
                 order: -1;
-                padding: 10px !important;
-                border-radius: 20px;
-                border-width: 2.5px;
+                padding: 6px 8px !important;
+                border-radius: 18px;
+                border-width: 2px;
             }
             .large-preview-stage {
-                height: clamp(170px, 27dvh, 225px);
+                height: clamp(128px, 20dvh, 172px);
                 max-width: 100%;
-                border-radius: 20px;
+                border-radius: 18px;
             }
             .char-select {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -3573,8 +3656,8 @@
             .hud-left-nav {
                 top: calc(6px + env(safe-area-inset-top));
                 left: 8px;
-                right: 66px;
-                padding: 4px 6px;
+                right: 58px;
+                padding: 3px 6px;
                 gap: 4px;
                 border-radius: 14px;
                 overflow-x: auto;
@@ -3595,37 +3678,28 @@
                 flex-shrink: 0;
             }
             #stage-banner-center {
-                top: calc(44px + env(safe-area-inset-top)) !important;
+                top: calc(46px + env(safe-area-inset-top)) !important;
                 left: 50% !important;
                 width: calc(100vw - 16px) !important;
                 max-width: calc(100vw - 16px) !important;
                 min-width: 0 !important;
-                padding: 5px 10px !important;
-                border-radius: 18px !important;
-                border-width: 2.5px !important;
+                padding: 4px 10px !important;
+                border-radius: 16px !important;
+                border-width: 2px !important;
             }
-            .stage-title-big { font-size: clamp(0.88rem, 3.7vw, 1.08rem) !important; }
-            .stage-sub-desc { font-size: 0.67rem !important; line-height: 1.2; }
+            .stage-title-big { font-size: clamp(0.86rem, 3.6vw, 1.04rem) !important; line-height: 1.2 !important; }
+            /* Hide redundant subtitle & floating score pill on phones to free vertical space and eliminate ALL overlaps */
+            .stage-sub-desc, .hud-player-score-pill, .dock-header-badge { display: none !important; }
             .five-level-progress-bar {
                 gap: 4px !important;
-                justify-content: flex-start !important;
-                padding-top: 3px !important;
+                justify-content: center !important;
+                padding-top: 2px !important;
                 scrollbar-width: none;
             }
-            .lvl-step-circle { width: 21px; height: 21px; font-size: 0.65rem; flex-shrink: 0; }
-            .total-stars-pill { font-size: 0.65rem; padding: 1px 7px; flex-shrink: 0; }
-
-            .hud-player-score-pill {
-                top: calc(134px + env(safe-area-inset-top)) !important;
-                left: 8px !important;
-                padding: 3px 8px !important;
-                font-size: 0.64rem !important;
-                max-width: 41vw !important;
-                border-radius: 12px;
-                border-width: 2px;
-            }
+            .lvl-step-circle { width: 20px; height: 20px; font-size: 0.64rem; flex-shrink: 0; }
+            .total-stars-pill { font-size: 0.64rem; padding: 1px 7px; flex-shrink: 0; }
             #heimlich-count-badge {
-                top: calc(184px + env(safe-area-inset-top)) !important;
+                top: calc(176px + env(safe-area-inset-top)) !important;
                 font-size: 0.88rem !important;
                 padding: 5px 14px !important;
             }
@@ -3636,13 +3710,13 @@
                 left: 50% !important;
                 right: auto !important;
                 top: auto !important;
-                bottom: calc(48px + env(safe-area-inset-bottom)) !important;
+                bottom: calc(46px + env(safe-area-inset-bottom)) !important;
                 transform: translateX(-50%) !important;
                 width: calc(100vw - 12px);
                 max-width: 540px;
                 gap: 4px;
+                touch-action: none;
             }
-            .dock-header-badge { font-size: 0.68rem; padding: 2px 12px; }
             #tool-tray {
                 flex-direction: row !important;
                 width: 100%;
@@ -3655,20 +3729,22 @@
                 flex: 1 1 0;
                 width: auto !important;
                 min-width: 0;
-                max-width: 112px;
-                height: clamp(68px, 10.5dvh, 88px) !important;
-                padding: 4px 3px !important;
-                border-radius: 14px !important;
+                max-width: 118px;
+                height: clamp(76px, 11.5dvh, 94px) !important;
+                padding: 5px 4px !important;
+                border-radius: 15px !important;
                 border-width: 2.5px !important;
+                touch-action: none;
             }
+            .tool-card:active { transform: scale(0.95) !important; }
             .tool-icon, #tool-tray.five-tools-mode .tool-icon {
-                width: clamp(30px, 4.5dvh, 40px) !important;
-                height: clamp(30px, 4.5dvh, 40px) !important;
-                margin-bottom: 1px !important;
+                width: clamp(32px, 4.8dvh, 42px) !important;
+                height: clamp(32px, 4.8dvh, 42px) !important;
+                margin-bottom: 2px !important;
             }
             .tool-name {
-                font-size: clamp(0.60rem, 2.4vw, 0.72rem) !important;
-                line-height: 1.08 !important;
+                font-size: clamp(0.70rem, 2.85vw, 0.80rem) !important;
+                line-height: 1.14 !important;
                 margin-top: 2px !important;
             }
             .tool-en-sub { display: none; }
@@ -3696,9 +3772,9 @@
             #germ-magnifier-lens {
                 width: min(88vw, 286px) !important;
                 left: 50% !important;
-                top: calc(140px + env(safe-area-inset-top)) !important;
+                top: calc(118px + env(safe-area-inset-top)) !important;
                 transform: translateX(-50%) scale(0.88);
-                max-height: calc(100dvh - 300px);
+                max-height: calc(100dvh - 275px);
                 overflow-y: auto;
                 padding: 10px;
                 border-width: 4px;
@@ -3713,6 +3789,7 @@
             #germ-magnifier-lens .lens-circle-stage { height: 106px !important; }
             #drop-zone { width: 108px; height: 108px; }
             #debris-pull-badge {
+                top: calc(174px + env(safe-area-inset-top)) !important;
                 white-space: normal;
                 text-align: center;
                 max-width: calc(100vw - 24px);
@@ -3749,7 +3826,14 @@
             .modal-box {
                 padding: 14px 12px !important;
                 border-radius: 22px;
-                max-height: 92dvh;
+                max-height: 90dvh;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                touch-action: pan-y;
+            }
+            #banana-unlock-popup {
+                width: min(92vw, 390px) !important;
+                padding: 12px 14px !important;
             }
             #level-summary-overlay .modal-box { font-size: 0.96rem; }
             #level-summary-overlay #summary-tools-used-list {
@@ -3820,12 +3904,12 @@
                 font-size: 0.65rem !important;
             }
             #stage-banner-center {
-                top: 5px !important;
-                left: 50% !important;
-                width: clamp(210px, 40vw, 390px) !important;
-                max-width: calc(100vw - 260px) !important;
-                padding: 3px 10px !important;
-                border-radius: 14px !important;
+                top: 4px !important;
+                left: 54% !important;
+                width: clamp(195px, 36vw, 330px) !important;
+                max-width: calc(100vw - 290px) !important;
+                padding: 2px 9px !important;
+                border-radius: 13px !important;
                 border-width: 2px !important;
             }
             .stage-title-big { font-size: 0.84rem !important; line-height: 1.15 !important; }
@@ -4539,8 +4623,9 @@
     
     <div id="ar-loading">
         <div class="spinner" style="border-top-color: #4EA8DE;"></div>
-        <h2 style="color:#4EA8DE;">กำลังเปิดระบบ AI ตรวจจับมือ...</h2>
-        <p style="color:#666; font-size:0.9rem; margin-top:8px;">กรุณาอนุญาตการใช้กล้องและรอสักครู่</p>
+        <h2 style="color:#4EA8DE; text-align:center; padding:0 16px;">กำลังเปิดระบบ AI ตรวจจับมือ...</h2>
+        <p style="color:#666; font-size:0.9rem; margin-top:8px; text-align:center; padding:0 16px;">กรุณาอนุญาตการใช้กล้องและรอสักครู่</p>
+        <button type="button" onclick="cancelARLoadingFallback()" style="margin-top:16px; padding:9px 20px; border-radius:999px; border:2px solid #FF5C8A; background:#FFF0F5; color:#D9386A; font-family:'Mali',cursive; font-weight:700; font-size:0.88rem; cursor:pointer;">สลับไปเล่นโหมดสัมผัสแทน</button>
     </div>
 
 <!-- Clean Icon-Only Mute/Unmute Sound & Background Switcher Buttons -->
@@ -5002,9 +5087,7 @@
                 <span id="ar-toggle-pill-text">โหมด AR: ปิด</span>
             </button>
             <button class="btn-icon" id="btn-ar-help-hud" onclick="openARGuideModal()" title="ดูคู่มือท่าทางมือ AR ซ้ำ" style="display:none; background:#FEF3C7; border-color:#F59F00; color:#B45309; font-weight:800; font-size:1rem;">?</button>
-            <button class="btn-icon" id="btn-reset-cam-hud" onclick="resetCameraFrontView()" title="รีเซ็ตมุมกล้องหันหน้าตรง" style="background:#EEF7FF; border-color:#38BDF8;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-            </button>
+            <!-- Camera reset button moved to bottom view-controls-bar with clear Thai label 'หันหน้าตรง' -->
         </div>
 
         <!-- Compact Top-Left Hero Name Pill + Live Challenge Rescue Timer -->
@@ -5199,6 +5282,10 @@
             <button class="btn-view-chip" onclick="rotateInspectCharacter()" id="btn-flip-cam">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#2B6CB0" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
                 <span id="cam-hint-text">หมุนสำรวจรอบตัว</span>
+            </button>
+            <button class="btn-view-chip" id="btn-reset-cam-hud" onclick="resetCameraFrontView()" title="รีเซ็ตมุมกล้องกลับมาหันหน้าตรง" style="border-color:#7DD3FC; background:#F0F9FF; color:#0369A1;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                <span>หันหน้าตรง</span>
             </button>
             <div class="btn-view-chip" id="btn-hint-mode-chip" style="cursor:default; pointer-events:none; opacity:0.95;" title="โหมดภารกิจที่เลือกไว้จากห้องแต่งตัว (ล็อกตลอดการเล่น)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#F59F00" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -6469,7 +6556,7 @@
             if (targetIdx === 4 && isDone && stars >= 3) {
                 playSfx('pop');
                 if (isWoundZoomed) toggleWoundZoom(false);
-                document.body.classList.remove('showcase-active');
+                hideHeroShowcaseBar();
                 currentLevelIndex = 4;
                 window.activeLoadedLevelIndex = -1;
                 loadLevel(true);
@@ -6901,7 +6988,7 @@
                     isHappy = false;
                     isChoking = false;
                     window.isHeimlichThrusting = false;
-                    window.isPlayingShowcaseEmote = false;
+                    hideHeroShowcaseBar();
                     bloodDrops.forEach(d => scene.remove(d)); bloodDrops = [];
                     tears.forEach(t => scene.remove(t)); tears = [];
                     burnSteam.forEach(st => scene.remove(st)); burnSteam = [];
@@ -6960,6 +7047,11 @@
             if (container && renderer && renderer.domElement && renderer.domElement.parentElement !== container) {
                 container.insertBefore(renderer.domElement, dz);
             }
+            if (renderer && renderer.domElement) {
+                renderer.domElement.style.width = '100%';
+                renderer.domElement.style.height = '100%';
+            }
+            onWindowResize();
         }
 
         function renderMiniCharacterOutfitPreview() {
@@ -6989,7 +7081,7 @@
         }
         // ================= FAIRY COMPANION SPEECH HELPER =================
         function isMobilePortraitLayout() {
-            return window.innerWidth <= 768 && !(window.innerHeight <= 500 && window.innerWidth > window.innerHeight);
+            return window.innerWidth <= 768 && !(window.innerHeight <= 540 && window.innerWidth > window.innerHeight);
         }
 
         window.fairyBubbleHidden = false;
@@ -7002,16 +7094,27 @@
             el.classList.toggle('mobile-tucked', window.fairyBubbleHidden);
         }
 
+        window.fairyAutoHideTimer = null;
+        function scheduleFairyAutoHide(delayMs = 5500) {
+            if (window.fairyAutoHideTimer) clearTimeout(window.fairyAutoHideTimer);
+            window.fairyAutoHideTimer = setTimeout(() => {
+                const bubble = document.getElementById('fairy-speech');
+                if (bubble) bubble.style.display = 'none';
+            }, delayMs);
+        }
+
         function updateFairySpeech(htmlText) {
-            const textEl = document.getElementById('fairy-speech-text');
-            const boxEl = document.getElementById('fairy-speech');
-            if (textEl) {
-                textEl.innerHTML = htmlText;
-            } else if (boxEl) {
-                boxEl.innerHTML = htmlText;
-            }
-            if (boxEl && !window.fairyBubbleHidden) {
-                boxEl.classList.remove('mobile-tucked');
+            const el = document.getElementById('fairy-speech-text');
+            if (el) el.innerHTML = htmlText;
+            const bubble = document.getElementById('fairy-speech');
+            if (bubble) {
+                if (window.fairyBubbleHidden) {
+                    bubble.style.display = 'none';
+                } else {
+                    bubble.style.display = '';
+                    const isInGame = document.body.classList.contains('in-game-mode');
+                    scheduleFairyAutoHide(isInGame ? 5500 : 3500);
+                }
             }
         }
 
@@ -7047,6 +7150,7 @@
         function setHintMode(guided) {
             playSfx('pop');
             isGuidedMode = guided;
+            document.body.classList.toggle('challenge-mode-active', !guided);
             const gBtn = document.getElementById('mode-guided-btn');
             const cBtn = document.getElementById('mode-challenge-btn');
             if (gBtn && cBtn) {
@@ -7178,7 +7282,7 @@
             ];
 
             return `<div style="display:flex; flex-direction:column; gap:8px;">` + cases.map(c => {
-                const cols = c.steps.length;
+                const cols = c.steps.length >= 3 ? 1 : c.steps.length;
                 const stepsRow = c.steps.map(st => `
                     <div style="background:#FFFFFF; border:1.8px solid ${c.border}; border-radius:12px; padding:6px 7px; display:flex; align-items:center; gap:7px; text-align:left;">
                         <div style="width:36px; height:36px; flex-shrink:0;">${icons[st.id] || ''}</div>
@@ -8362,6 +8466,8 @@
                     if (videoCont) videoCont.style.display = 'block';
                     if (arCanvas) arCanvas.style.display = 'block';
                     updateARTogglePillUI();
+                    onWindowResize();
+                    setTimeout(onWindowResize, 250);
                     openARGuideModal();
                 }).catch((camErr) => {
                     window.isInitializingAR = false;
@@ -8381,6 +8487,7 @@
         }
 
         function setupGameScene() {
+            hideHeroShowcaseBar();
             document.getElementById('game-screen').classList.remove('hidden');
             document.getElementById('fairy-companion').classList.add('visible-companion');
             
@@ -8416,8 +8523,29 @@
             setTimeout(onWindowResize, 60);
         }
 
-        function resetToWelcome() {
+        function cancelARLoadingFallback() {
+            window.isInitializingAR = false;
+            isARMode = false;
+            stopCamera();
+            const arLoad = document.getElementById('ar-loading');
+            if (arLoad) arLoad.style.display = 'none';
+            document.body.classList.remove('ar-active');
+            updateARTogglePillUI();
+            isGameReady = true;
+        }
+
+        function hideHeroShowcaseBar() {
             document.body.classList.remove('showcase-active');
+            window.isPlayingShowcaseEmote = false;
+            const bar = document.getElementById('hero-showcase-bar');
+            if (bar) {
+                bar.style.display = 'none';
+                bar.classList.remove('active');
+            }
+        }
+
+        function resetToWelcome() {
+            hideHeroShowcaseBar();
             document.body.classList.remove('ar-active');
             document.body.classList.remove('in-game-mode');
             document.getElementById('fairy-companion').classList.add('visible-companion');
@@ -8526,6 +8654,8 @@
             await videoElement.play();
 
             if (renderer) renderer.setPixelRatio(isIPadOrIOS ? 0.9 : 1);
+            onWindowResize();
+            setTimeout(onWindowResize, 250);
             const arThrottleMs = isIPadOrIOS ? 68 : 46;
 
             if (window.arRafId) cancelAnimationFrame(window.arRafId);
@@ -9214,14 +9344,15 @@
                         let nearDock = false;
                         if (dockEl) {
                             const dr = dockEl.getBoundingClientRect();
-                            if (lastHandX >= dr.left - 12 && lastHandX <= dr.right + 12) nearDock = true;
+                            if (lastHandX >= dr.left - 12 && lastHandX <= dr.right + 12 && lastHandY >= dr.top - 12 && lastHandY <= dr.bottom + 12) nearDock = true;
                         }
                         const nowRotMs = performance.now();
                         if (!window.lastARSnapRotTime) window.lastARSnapRotTime = 0;
-                        if (!nearDock && window.prevARRotateX !== null && window.prevARRotateX !== undefined && (nowRotMs - window.lastARSnapRotTime > 650)) {
+                        const minRotDx = isMobilePortraitLayout() ? 10 : 15;
+                        if (!nearDock && window.prevARRotateX !== null && window.prevARRotateX !== undefined && (nowRotMs - window.lastARSnapRotTime > 580)) {
                             const dx = lastHandX - window.prevARRotateX;
                             const dy = lastHandY - (window.prevARRotateY || lastHandY);
-                            if (Math.abs(dx) > 15 && Math.abs(dx) < 280 && Math.abs(dx) > Math.abs(dy) * 0.72) {
+                            if (Math.abs(dx) > minRotDx && Math.abs(dx) < 280 && Math.abs(dx) > Math.abs(dy) * 0.65) {
                                 window.lastARSnapRotTime = nowRotMs;
                                 if (window.hasBackDebris && getRemainingDebrisClusters().length > 0) {
                                     faceNextDebrisTarget();
@@ -9433,7 +9564,7 @@
                 }
                 // Check if user tapped quickly (< 16px movement) near #drop-zone or on the 3D wound
                 const moveDist = Math.hypot(e.clientX - tapDownX, e.clientY - tapDownY);
-                if (moveDist < 16 && !isPreviewStudio && isGameReady && window.hasBackDebris && window.backDebrisGroup) {
+                if (moveDist < 24 && !isPreviewStudio && isGameReady && window.hasBackDebris && window.backDebrisGroup) {
                     const rect = canvasEl.getBoundingClientRect();
                     pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                     pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -9501,8 +9632,8 @@
                 dist = isMobileP ? (aspect < 0.60 ? 9.8 : 8.8) : (isCompactLandscape ? 8.4 : (isTabletIPad ? 8.0 : 7.1));
                 targetY = isMobileP ? 0.05 : 0.16;
             } else if (isMobileP) {
-                dist = aspect < 0.60 ? 11.2 : 9.8;
-                targetY = -0.18;
+                dist = aspect < 0.56 ? 10.6 : 9.4;
+                targetY = -0.08;
             } else if (isCompactLandscape) {
                 dist = 9.0;
                 targetY = 0.14;
@@ -10797,11 +10928,24 @@
                 return;
             }
             const container = document.getElementById('canvas-container');
-            if (!container || container.clientWidth === 0) return;
-            camera.aspect = container.clientWidth / container.clientHeight;
+            if (!container || container.clientWidth === 0 || container.clientHeight === 0) return;
+            const cw = container.clientWidth;
+            const ch = container.clientHeight;
+            camera.aspect = cw / ch;
             camera.updateProjectionMatrix();
-            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setSize(cw, ch, false);
+            if (renderer.domElement) {
+                renderer.domElement.style.width = '100%';
+                renderer.domElement.style.height = '100%';
+            }
+            if (canvasElement) {
+                canvasElement.width = window.innerWidth;
+                canvasElement.height = window.innerHeight;
+            }
             updateCameraFraming();
+        }
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', () => { onWindowResize(); });
         }
 
         // ================= EXPRESSIVE 3D ANIMATION BY INJURY STATE =================
@@ -10814,6 +10958,15 @@
             if (rOv && rOv.classList.contains('active')) return;
             time += 0.05;
             blinkTimer += 0.05;
+            if (!isPreviewStudio && camera && renderer) {
+                const cBox = document.getElementById('canvas-container');
+                if (cBox && cBox.clientWidth > 0 && cBox.clientHeight > 0) {
+                    const realAspect = cBox.clientWidth / cBox.clientHeight;
+                    if (Math.abs(camera.aspect - realAspect) > 0.015) {
+                        onWindowResize();
+                    }
+                }
+            }
             controls.update();
 
             const lvl = currentLevelIndex;
@@ -11886,7 +12039,7 @@
         function switchChokeBranchFromSummary(branchNum) {
             const sumOv = document.getElementById('level-summary-overlay');
             if (sumOv) sumOv.classList.remove('active');
-            document.body.classList.remove('showcase-active');
+            hideHeroShowcaseBar();
             currentLevelIndex = 4;
             window.level5ActiveSymptom = branchNum;
             window.chokingSelectedBranch = branchNum;
@@ -12067,7 +12220,7 @@
             if (!forceReload && window.activeLoadedLevelIndex === currentLevelIndex && currentStepIndex > 0 && isGameReady) {
                 return;
             }
-            document.body.classList.remove('showcase-active');
+            hideHeroShowcaseBar();
             window.activeLoadedLevelIndex = currentLevelIndex;
             cleanupStaleDragClones();
             const level = levels[currentLevelIndex];
@@ -12388,8 +12541,9 @@
                 const isInside = nearDropZone || hitCharacterMesh || inCenterStage;
                 const movedDist = Math.hypot(endX - dragStartX, endY - dragStartY);
 
-                // Support BOTH Drag-to-Character AND Quick Tap-to-Use smoothly in BOTH Guided Mode and Challenge Mode!
-                if (isInside || movedDist < 24) {
+                // Support BOTH Drag-to-Character AND effortless Quick Tap-to-Use smoothly in BOTH Guided & Challenge Modes (extra forgiving on phones)!
+                const tapTolerance = isMobilePortraitLayout() ? 40 : 24;
+                if (isInside || movedDist < tapTolerance) {
                     const fxX = isInside ? endX : (dropRect.left + dropRect.width / 2);
                     const fxY = isInside ? endY : (dropRect.top + dropRect.height / 2);
                     checkAction(usedToolId, fxX, fxY);
@@ -12957,7 +13111,7 @@
             const reopen = document.getElementById('btn-showcase-reopen');
             if (bar) { bar.style.display = 'none'; bar.classList.remove('active'); }
             if (reopen) reopen.style.display = 'none';
-            document.body.classList.remove('showcase-active');
+            hideHeroShowcaseBar();
             currentLevelIndex = 4;
             window.activeLoadedLevelIndex = 4;
             window.hasBackDebris = false;
@@ -12978,7 +13132,7 @@
 
         function finishShowcaseAndGoPostTest() {
             playSfx('pop');
-            document.body.classList.remove('showcase-active');
+            hideHeroShowcaseBar();
             const bar = document.getElementById('hero-showcase-bar');
             const reopen = document.getElementById('btn-showcase-reopen');
             if (bar) {
